@@ -30,20 +30,20 @@ from split_qsar.optimization import rank_fragments, suggest_fragment_swap
 
 
 def run_pipeline():
-    # 1️⃣ Download data
+    # Download data
     logger.info("Step 1: Downloading dataset")
     df_raw = fetch_chembl_data()
     raw_csv_path = "../data/raw/abl1_ic50.csv"
     df_raw.to_csv(raw_csv_path, index=False)
 
-    # 2️⃣ Fragment molecules
+    # Fragment molecules
     logger.info("Step 2: Fragmenting molecules")
     df_frag = fragment_dataset(df_raw, column="smiles", method="BRICS")
     frag_csv_path = "../data/processed/abl1_fragments.csv"
     os.makedirs(os.path.dirname(frag_csv_path), exist_ok=True)
     df_frag.to_csv(frag_csv_path, index=False)
 
-    # 3️⃣ Compute fragment descriptors
+    # Compute fragment descriptors
     logger.info("Step 3: Computing fragment descriptors")
     for i in range(len(df_frag)):
         df_frag.at[i, "fragments"] = ast.literal_eval(str(df_frag.at[i, "fragments"]))
@@ -51,18 +51,18 @@ def run_pipeline():
     desc_csv_path = "../data/processed/abl1_fragment_descriptors.csv"
     df_desc.to_csv(desc_csv_path, index=False)
 
-    # 4️⃣ Prepare dataset and train model
+    # Prepare dataset and train model
     logger.info("Step 4: Preparing dataset and training model")
     for i in range(len(df_desc)):
         df_desc.at[i, "fragment_descriptors"] = ast.literal_eval(str(df_desc.at[i, "fragment_descriptors"]))
     X, y = prepare_dataset(df_desc, descriptor_column="fragment_descriptors", target_column="pIC50")
     model = train_regression_model(X, y)
 
-    # 5️⃣ Interpret model
+    # Interpret model
     logger.info("Step 5: Interpreting model features")
     print_feature_importance(model)
 
-    # 6️⃣ Rank fragments and suggest optimization for first molecule
+    # Rank fragments and suggest optimization for first molecule
     logger.info("Step 6: Ranking fragments and suggesting optimization")
     fragment_scores = rank_fragments(df_desc, descriptor_column="fragment_descriptors")
     original_fragments = df_desc["fragments"][0]
