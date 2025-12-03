@@ -1,0 +1,9 @@
+ipandas
+numpy
+rdkit-pypi
+scikit-learn
+shap
+matplotlib
+seaborn
+jupyter
+chembl-webresource-client
