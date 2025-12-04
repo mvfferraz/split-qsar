@@ -7,7 +7,7 @@ name = "split-qsar"
 version = "0.1.0"
 description = "ChEMBL downloader and preprocessing pipeline"
 authors = [
-  {name = "Seu Nome", email = "email@example.com"}
+  {name = "Matheus Ferraz", email = "matheeusferraz@gmail.com"}
 ]
 requires-python = ">=3.10"
 
